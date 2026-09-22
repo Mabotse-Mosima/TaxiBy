@@ -1,19 +1,59 @@
-# 🚕 TaxiBy: Hybrid Minibus Taxi Transit Engine
+# TaxiBy
 
-**TaxiBy** is an event-driven, local-first mobility platform specifically designed to digitize and optimize the South African minibus taxi industry without disrupting its highly efficient existing operational structures. 
+TaxiBy is a production-oriented coordination platform that augments South African minibus taxi operations. This repository currently contains only the Phase 1 development foundation; business workflows are intentionally not implemented yet.
 
-Unlike standard door-to-door ride-hailing services (like Uber or Bolt), TaxiBy is built completely around fixed commuter corridors, informal roadside boarding patterns, and rank-based operations governed by local taxi associations.
+## Repository layout
 
-## 🚀 Core Features & Architectural Breakthroughs
+```text
+apps/api/       Minimal TypeScript REST API foundation
+app/            Existing Next.js workspace scaffold
+infrastructure/ Reserved for deployment assets
+.github/        CI workflow
+```
 
-* **📡 Roadside Radar Streams:** Allows commuters to safely view live oncoming vehicle ETAs and real-time empty seat counts along their travel corridor from indoors using high-performance WebSockets.
-* **⏱️ Geofenced Auto-Expiry Engine:** A low-latency tracking pipeline powered by Redis and PostGIS that automatically purges digital locks if a vehicle moves 100 meters past a waiting commuter without boarding confirmation, completely protecting driver income from "ghost bookings."
-* **🪑 Dynamic Offloading Inventory ("Short Left"):** Features massive, distraction-free tap targets for drivers to instantly update seating vacancy (`+1` / `-1`) on the move when a commuter shouts physical transit commands.
-* **📋 Marshal Queue Management:** Empowers rank marshals to log physical queues and trigger dynamic "Pre-Fill Dispatches," sending taxis onto routes partially empty when roadside radar demand guarantees they will fill up within minutes.
+The initial API is deliberately dependency-light. It exposes only `GET /health` and uses Node.js HTTP primitives while the domain boundaries are reviewed.
 
-## 🛠️ Technology Stack Preview
+## Requirements
 
-* **Backend Environment:** Node.js / TypeScript (Event-driven Micro-architecture)
-* **Real-Time Pub/Sub Layer:** WebSockets (MQTT-compatible for ultra-low mobile data consumption)
-* **High-Frequency Telemetry Cache:** Redis Enterprise (In-Memory Geospatial `GEOADD` mapping)
-* **Persistent Relational Database:** PostgreSQL with PostGIS extension for spatial corridor analytics
+- Node.js 22+
+- pnpm 12+
+- Docker and Docker Compose
+
+## Setup
+
+```bash
+pnpm install
+cp .env.example .env
+```
+
+Start local PostgreSQL/PostGIS and Redis:
+
+```bash
+docker compose up -d
+```
+
+Run the API in watch mode:
+
+```bash
+pnpm dev
+```
+
+Health check: `http://localhost:3001/health`
+
+## Quality commands
+
+```bash
+pnpm test
+pnpm lint
+pnpm format:check
+pnpm build
+```
+
+## Phase 2 decisions to review
+
+- Confirm whether the API should remain a package in this monorepo or move to a dedicated service workspace.
+- Select the database migration/query layer after the domain model is approved.
+- Confirm authentication ownership and role boundaries before adding users or sessions.
+- Confirm the first pilot geography, rank model, and operational assumptions before implementing geospatial behavior.
+
+No external integrations, booking logic, payments, GPS tracking, WebSockets, or seat inventory behavior are included in this phase.

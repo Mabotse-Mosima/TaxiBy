@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # Relational Transactional Engine with Geospatial Primitives
+  postgres:
+    image: postgis/postgis:15-3.3
+    container_name: taxiby_postgres
+    environment:
+      POSTGRES_DB: taxiby_db
+      POSTGRES_USER: taxiby_admin
+      POSTGRES_PASSWORD: SecretPassword123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - taxiby_network
+
+  # High-Frequency In-Memory Cache for Roadside Radars & Auto-Expiries
+  redis:
+    image: redis:7.0-alpine
+    container_name: taxiby_redis
+    command: redis-server --loglevel warning
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - taxiby_network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  taxiby_network:
+    driver: bridge
