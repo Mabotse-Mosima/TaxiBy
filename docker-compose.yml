@@ -1,41 +1,37 @@
-name: CI Quality Gate
+version: '3.8'
 
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+services:
+  # Relational Transactional Engine with Geospatial Primitives
+  postgres:
+    image: postgis/postgis:15-3.3
+    container_name: taxiby_postgres
+    environment:
+      POSTGRES_DB: taxiby_db
+      POSTGRES_USER: taxiby_admin
+      POSTGRES_PASSWORD: SecretPassword123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - taxiby_network
 
-jobs:
-  quality:
-    runs-on: ubuntu-24.04 # Pinning to a stable version to bypass the warnings
-    steps:
-      - name: Checkout Code Repository
-        uses: actions/checkout@v4
+  # High-Frequency In-Memory Cache for Roadside Radars & Auto-Expiries
+  redis:
+    image: redis:7.0-alpine
+    container_name: taxiby_redis
+    command: redis-server --loglevel warning
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - taxiby_network
 
-      - name: Setup pnpm Package Manager
-        uses: pnpm/action-setup@v4
-        with:
-          version: 8
+volumes:
+  postgres_data:
+  redis_data:
 
-      - name: Setup Node.js Environment
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22 # Using the modern LTS release to fix deprecation errors
-          cache: 'pnpm'
-
-      - name: Install Monorepo Dependencies
-        run: pnpm install --no-frozen-lockfile
-
-      # Temporary structural audit to ensure the check passes while folders are empty
-      - name: Verify Code Structure Layout
-        run: |
-          echo "Auditing TaxiBy Monorepo Architecture..."
-          if [ -d "apps" ] && [ -d "services" ]; then
-            echo "✅ Structure validation passed successfully!"
-            exit 0
-          else
-            echo "❌ Core structural folders missing!"
-            exit 1
-          fi
-git add .github/workflows/*
+networks:
+  taxiby_network:
+    driver: bridge
