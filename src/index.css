@@ -1508,9 +1508,9 @@
     flex-direction: column;
     align-items: center;
     overflow: hidden;
-    padding: clamp(24px, 3.4svh, 34px) 20px calc(18px + env(safe-area-inset-bottom, 0px));
-    background: #000000;
-    color: #ffffff;
+    padding: clamp(24px, 3.4svh, 34px) 0 calc(16px + env(safe-area-inset-bottom, 0px));
+    background: #daa520;
+    color: #fff;
   }
 
   .splash__brand {
@@ -1518,22 +1518,12 @@
     margin: 0;
     font-family: var(--font-sans);
     font-weight: 800;
-    font-size: clamp(32px, 9.8vw, 42px);
+    font-size: clamp(40px, 12.8vw, 56px);
     line-height: 1;
-    letter-spacing: -0.045em;
-    color: #ffffff;
+    letter-spacing: -0.025em;
+    color: #fff;
     text-align: center;
     white-space: nowrap;
-  }
-
-  .splash__brand::after {
-    content: '';
-    display: inline-block;
-    width: 0.2em;
-    height: 0.2em;
-    margin-left: 0.06em;
-    border-radius: 50%;
-    background: var(--color-gold);
   }
 
   .splash__stage {
@@ -1543,24 +1533,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px 0;
-  }
-
-  .splash__art {
-    width: 100%;
-    max-width: 380px;
-    padding: 12px 6px 6px;
-    border-radius: 28px;
-    background: #ffffff;
-    box-shadow: 0 24px 60px rgba(255, 255, 255, 0.08);
   }
 
   .splash__taxi {
     display: block;
     flex: none;
-    width: 100%;
+    width: min(100%, 440px);
     height: auto;
-    border-radius: 20px;
     animation: taxi-float 4s ease-in-out infinite;
   }
 
@@ -1569,17 +1548,17 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
   }
 
   .splash__tagline {
     margin: 0;
     font-family: var(--font-sans);
-    font-size: clamp(12px, 3.25vw, 14px);
+    font-size: clamp(12px, 3.25vw, 14.5px);
     font-weight: 500;
     line-height: 1.4;
-    letter-spacing: 0;
-    color: rgba(255, 255, 255, 0.66);
+    letter-spacing: -0.005em;
+    color: rgba(255, 255, 255, 0.92);
     text-align: center;
     text-wrap: balance;
   }
@@ -1587,16 +1566,17 @@
   .splash__dots {
     display: flex;
     align-items: center;
-    gap: clamp(3px, 0.8vw, 3.5px);
+    gap: clamp(2px, 0.6vw, 2.8px);
   }
 
   .splash__dots i {
-    width: clamp(6px, 1.8vw, 8px);
+    width: clamp(8.5px, 2.45vw, 11px);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: #ffffff;
+    background: #fff;
   }
 
+  /* Bright-to-dim loading trail that matches the splash artwork. */
   .splash__dots i:nth-child(1) {
     opacity: 1;
   }
@@ -1606,15 +1586,15 @@
   }
 
   .splash__dots i:nth-child(3) {
-    opacity: 0.5;
+    opacity: 0.6;
   }
 
   .splash__dots i:nth-child(4) {
-    opacity: 0.32;
+    opacity: 0.5;
   }
 
   .splash__dots i:nth-child(5) {
-    opacity: 0.16;
+    opacity: 0.22;
   }
 
   /* ---------- Map & leaflet ---------- */
@@ -1989,7 +1969,7 @@
       transform: translateY(0);
     }
     50% {
-      transform: translateY(-6px);
+      transform: translateY(-8px);
     }
   }
 
