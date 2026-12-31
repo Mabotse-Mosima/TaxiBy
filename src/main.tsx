@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import Page from '../apps/Splash/page'
-import '../apps/Splash/globals.css'
+import App from '@/src/App'
+import '@/src/index.css'
 
 const rootElement = document.getElementById('root')
 
@@ -11,6 +11,6 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <Page />
+    <App />
   </StrictMode>,
 )

@@ -1,15 +1,28 @@
 # TaxiBy
 
-TaxiBy is a production-oriented coordination platform that augments South African minibus taxi operations. This repository currently contains only the Phase 1 development foundation; business workflows are intentionally not implemented yet.
+TaxiBy is a production-oriented coordination platform that augments South African minibus taxi operations. The repository currently contains the Phase 1 development foundation and the TaxiBy v2 passenger app (light mode) built against sample data.
 
 ## Repository layout
 
 ```text
+src/            TaxiBy passenger app (React + Vite, light mode)
 apps/api/       Minimal TypeScript REST API foundation
-app/            Existing Next.js workspace scaffold
 infrastructure/ Reserved for deployment assets
 .github/        CI workflow
 ```
+
+## Passenger app (light mode)
+
+The app in `src/` implements the TaxiBy v2 passenger experience for the Lephalale pilot:
+
+- Phone + SMS code sign in (demo code `482913`)
+- **RankAssist** – rank board, next to leave, choose a taxi, seat request, marshal confirmation, ticket
+- **LongHaul** – scheduled departures, seat booking with arrive-by hold, QR ticket
+- **TownRide** – fixed-fare ride request, live driver map, masked call / message / share / safety sheets
+- **FlexRide** (family trip) and **PartyBuddy** (night out) group requests
+- My trips, profile, privacy controls and the TownRide driver application
+
+Sample data is seeded in `src/data/seed.ts` and app state lives in `src/store/TaxiByContext.tsx`. Maps use OpenStreetMap tiles via Leaflet.
 
 The initial API is deliberately dependency-light. It exposes only `GET /health` and uses Node.js HTTP primitives while the domain boundaries are reviewed.
 
