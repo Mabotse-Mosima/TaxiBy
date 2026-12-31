@@ -36,8 +36,9 @@ export function ProfileScreen() {
   const { user, profile, setLanguage, setNotifications, signOut, toast } = useTaxiBy()
   const [sheet, setSheet] = useState<ProfileSheet>(null)
 
-  const name = user?.name ?? 'Thandi'
+  const name = user?.name ?? 'Passenger'
   const phone = user?.phone ?? '+27 82 123 4567'
+  const homeArea = user?.homeArea ?? 'Marapong'
   const notificationSummary =
     [profile.push ? 'Push' : null, profile.sms ? 'SMS' : null].filter(Boolean).join(' and ') ||
     'Off'
@@ -130,7 +131,7 @@ export function ProfileScreen() {
         <dl className="pb-2 text-[15px]">
           <div className="border-line flex justify-between gap-4 border-b py-3">
             <dt className="text-muted">Name</dt>
-            <dd className="font-bold">Thandi Mokoena</dd>
+            <dd className="font-bold">{name}</dd>
           </div>
           <div className="border-line flex justify-between gap-4 border-b py-3">
             <dt className="text-muted">Number</dt>
@@ -138,7 +139,7 @@ export function ProfileScreen() {
           </div>
           <div className="border-line flex justify-between gap-4 border-b py-3">
             <dt className="text-muted">Home area</dt>
-            <dd className="font-bold">Marapong, Lephalale</dd>
+            <dd className="font-bold">{homeArea}, Lephalale</dd>
           </div>
           <div className="flex justify-between gap-4 py-3">
             <dt className="text-muted">Association</dt>

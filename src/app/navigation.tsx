@@ -11,7 +11,15 @@ import type { DayKey, PlaceField } from '@/src/data/types'
 export type Screen =
   | { name: 'splash' }
   | { name: 'login' }
-  | { name: 'otp'; phone: string }
+  | { name: 'otp'; phone: string; signUp?: { name: string; homeArea: string } }
+  | {
+      name: 'register'
+      phone?: string
+      phoneVerified?: boolean
+      initialName?: string
+      initialHomeArea?: string
+      startAt?: 'name' | 'phone' | 'area'
+    }
   | { name: 'home' }
   | { name: 'search' }
   | { name: 'rank'; rankId: string }

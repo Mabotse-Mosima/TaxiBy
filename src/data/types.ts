@@ -125,6 +125,7 @@ export type FlexForm = {
 export type User = {
   name: string
   phone: string
+  homeArea: string
 }
 
 export type Profile = {

@@ -14,6 +14,7 @@ import { PartyScreen } from '@/src/screens/PartyScreen'
 import { PlacePickerScreen } from '@/src/screens/PlacePickerScreen'
 import { ProfileScreen } from '@/src/screens/ProfileScreen'
 import { RankScreen } from '@/src/screens/RankScreen'
+import { RegisterScreen } from '@/src/screens/RegisterScreen'
 import { RideDoneScreen } from '@/src/screens/RideDoneScreen'
 import { RideScreen } from '@/src/screens/RideScreen'
 import { SeatRequestScreen } from '@/src/screens/SeatRequestScreen'
@@ -30,7 +31,17 @@ function CurrentScreen({ screen }: { screen: Screen }) {
     case 'login':
       return <LoginScreen />
     case 'otp':
-      return <OtpScreen phone={screen.phone} />
+      return <OtpScreen phone={screen.phone} signUp={screen.signUp} />
+    case 'register':
+      return (
+        <RegisterScreen
+          phone={screen.phone}
+          phoneVerified={screen.phoneVerified}
+          initialName={screen.initialName}
+          initialHomeArea={screen.initialHomeArea}
+          startAt={screen.startAt}
+        />
+      )
     case 'home':
       return <HomeScreen />
     case 'search':

@@ -9,6 +9,7 @@ import {
 } from 'react'
 import {
   FLEX_WHEN_OPTIONS,
+  SEED_ACCOUNTS,
   SEED_DEPARTURES,
   SEED_DRIVER,
   SEED_FLEX_FORM,
@@ -49,7 +50,8 @@ type TaxiByContextValue = {
   party: PartySession
   profile: Profile
   toastMessage: string | null
-  signIn: (phone: string) => void
+  signIn: (phone: string) => boolean
+  completeSignUp: (details: User) => void
   signOut: () => void
   toast: (message: string) => void
   sendSeatRequest: (departureId: string, seats: number) => string | null
@@ -75,6 +77,7 @@ type TaxiByContextValue = {
 const TaxiByContext = createContext<TaxiByContextValue | null>(null)
 
 export function TaxiByProvider({ children }: { children: ReactNode }) {
+  const [accounts, setAccounts] = useState<User[]>(SEED_ACCOUNTS)
   const [user, setUser] = useState<User | null>(null)
   const [departures, setDepartures] = useState<Departure[]>(SEED_DEPARTURES)
   const [trips, setTrips] = useState<Trip[]>(SEED_TRIPS)
@@ -107,8 +110,22 @@ export function TaxiByProvider({ children }: { children: ReactNode }) {
     toastTimer.current = window.setTimeout(() => setToastMessage(null), 2800)
   }, [])
 
-  const signIn = useCallback((phone: string) => {
-    setUser({ name: 'Thandi', phone })
+  const signIn = useCallback(
+    (phone: string) => {
+      const account = accounts.find((item) => item.phone === phone)
+      if (!account) return false
+      setUser(account)
+      return true
+    },
+    [accounts],
+  )
+
+  const completeSignUp = useCallback((details: User) => {
+    setAccounts((prev) => [
+      ...prev.filter((item) => item.phone !== details.phone),
+      details,
+    ])
+    setUser(details)
   }, [])
 
   const signOut = useCallback(() => {
@@ -439,6 +456,7 @@ export function TaxiByProvider({ children }: { children: ReactNode }) {
       profile,
       toastMessage,
       signIn,
+      completeSignUp,
       signOut,
       toast,
       sendSeatRequest,
@@ -472,6 +490,7 @@ export function TaxiByProvider({ children }: { children: ReactNode }) {
       profile,
       toastMessage,
       signIn,
+      completeSignUp,
       signOut,
       toast,
       sendSeatRequest,

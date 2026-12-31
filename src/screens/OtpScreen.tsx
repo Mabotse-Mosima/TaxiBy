@@ -9,15 +9,22 @@ import { useNav } from '@/src/app/navigation'
 import { Button } from '@/src/components/Button'
 import { Screen } from '@/src/components/Screen'
 import { ScreenHeader } from '@/src/components/ScreenHeader'
+import { formatPhoneDigits } from '@/src/lib/format'
 import { useTaxiBy } from '@/src/store/TaxiByContext'
 
 const DEMO_CODE = '482913'
 const OTP_LENGTH = 6
 const RESEND_SECONDS = 42
 
-export function OtpScreen({ phone }: { phone: string }) {
-  const { back, reset } = useNav()
-  const { signIn, toast } = useTaxiBy()
+export function OtpScreen({
+  phone,
+  signUp,
+}: {
+  phone: string
+  signUp?: { name: string; homeArea: string }
+}) {
+  const { back, replace, reset } = useNav()
+  const { signIn, completeSignUp, toast } = useTaxiBy()
   const [digits, setDigits] = useState<string[]>(Array(OTP_LENGTH).fill(''))
   const [error, setError] = useState('')
   const [seconds, setSeconds] = useState(RESEND_SECONDS)
@@ -45,8 +52,17 @@ export function OtpScreen({ phone }: { phone: string }) {
       return
     }
     setError('')
-    signIn(phone)
-    reset([{ name: 'home' }])
+    if (signUp) {
+      completeSignUp({ name: signUp.name, phone, homeArea: signUp.homeArea })
+      reset([{ name: 'home' }])
+      toast(`Welcome to TaxiBy, ${signUp.name.split(' ')[0]}`)
+      return
+    }
+    if (signIn(phone)) {
+      reset([{ name: 'home' }])
+      return
+    }
+    replace({ name: 'register', phone, phoneVerified: true })
   }
 
   const setDigit = (index: number, value: string) => {
@@ -78,6 +94,20 @@ export function OtpScreen({ phone }: { phone: string }) {
     inputs.current[Math.min(OTP_LENGTH - 1, pasted.length - 1)]?.focus()
   }
 
+  const goBack = () => {
+    if (signUp) {
+      replace({
+        name: 'register',
+        phone: formatPhoneDigits(phone.replace(/^\+27\s*/, '')),
+        initialName: signUp.name,
+        initialHomeArea: signUp.homeArea,
+        startAt: 'area',
+      })
+      return
+    }
+    back()
+  }
+
   const fillDemo = () => {
     setDigits(DEMO_CODE.split(''))
     setError('')
@@ -100,7 +130,7 @@ export function OtpScreen({ phone }: { phone: string }) {
         </Button>
       }
     >
-      <ScreenHeader title="Confirm number" onBack={back} />
+      <ScreenHeader title={signUp ? 'Create account' : 'Confirm number'} onBack={goBack} />
       <div className="px-6 pt-6 pb-6">
         <h1 className="font-display text-[30px] leading-tight font-bold">
           Enter the code

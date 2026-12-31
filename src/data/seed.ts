@@ -9,7 +9,21 @@ import type {
   PlaceField,
   Rank,
   Trip,
+  User,
 } from './types'
+
+/** Local areas offered when a passenger registers. */
+export const HOME_AREAS = [
+  'Marapong',
+  'Shongwane',
+  'Steve Biko',
+  'RDP section',
+  'Town centre',
+]
+
+export const SEED_ACCOUNTS: User[] = [
+  { name: 'Thandi Mokoena', phone: '+27 82 123 4567', homeArea: 'Marapong' },
+]
 
 export const SEED_RANKS: Rank[] = [
   {

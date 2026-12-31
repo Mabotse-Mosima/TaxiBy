@@ -1,18 +1,15 @@
 import { useState } from 'react'
 import { useNav } from '@/src/app/navigation'
 import { Button } from '@/src/components/Button'
+import { LegalConsent } from '@/src/components/LegalConsent'
 import { Screen } from '@/src/components/Screen'
-import { Sheet } from '@/src/components/Sheet'
 import { formatPhoneDigits, fullPhone, phoneDigits } from '@/src/lib/format'
-
-type LegalSheet = 'terms' | 'privacy' | null
 
 export function LoginScreen() {
   const { navigate } = useNav()
   const [phone, setPhone] = useState('82 123 4567')
   const [consent, setConsent] = useState(true)
   const [error, setError] = useState('')
-  const [sheet, setSheet] = useState<LegalSheet>(null)
 
   const submit = () => {
     if (phoneDigits(phone).length !== 9) {
@@ -35,8 +32,15 @@ export function LoginScreen() {
             <Button block onClick={submit}>
               Continue
             </Button>
-            <p className="text-muted mt-3 text-center text-xs font-semibold">
-              Your taxi association runs TaxiBy at your rank
+            <p className="text-muted mt-3 text-center text-[13px] font-medium">
+              New to TaxiBy?{' '}
+              <button
+                type="button"
+                className="link ml-0.5"
+                onClick={() => navigate({ name: 'register' })}
+              >
+                Create an account
+              </button>
             </p>
           </>
         }
@@ -71,7 +75,9 @@ export function LoginScreen() {
                 setError('')
               }}
               onKeyDown={(event) => {
-                if (event.key === 'Enter') submit()
+                if (event.key !== 'Enter') return
+                if (event.nativeEvent.isComposing || event.keyCode === 229) return
+                submit()
               }}
             />
           </div>
@@ -82,79 +88,19 @@ export function LoginScreen() {
             </p>
           ) : null}
 
-          <label className="mt-5 flex items-start gap-3">
-            <input
-              type="checkbox"
-              className="checkbox"
-              checked={consent}
-              onChange={(event) => {
-                setConsent(event.target.checked)
-                setError('')
-              }}
-            />
-            <span className="text-muted text-[13px] leading-relaxed">
-              I agree to the{' '}
-              <button type="button" className="link" onClick={() => setSheet('terms')}>
-                Terms
-              </button>{' '}
-              and the{' '}
-              <button type="button" className="link" onClick={() => setSheet('privacy')}>
-                Privacy Policy
-              </button>
-              . TaxiBy only uses my number and location to run my bookings.
-            </span>
-          </label>
+          <LegalConsent
+            checked={consent}
+            onChange={(checked) => {
+              setConsent(checked)
+              setError('')
+            }}
+          />
+
+          <p className="text-muted mt-8 text-center text-xs font-semibold">
+            Your taxi association runs TaxiBy at your rank
+          </p>
         </div>
       </Screen>
-
-      <Sheet
-        open={sheet === 'terms'}
-        onClose={() => setSheet(null)}
-        title="Terms of use"
-        footer={
-          <Button block variant="outline" onClick={() => setSheet(null)}>
-            Close
-          </Button>
-        }
-      >
-        <div className="text-muted space-y-3 pb-1 text-[13px] leading-relaxed">
-          <p>
-            TaxiBy is run by your taxi association. It connects you to taxis at your rank and
-            to association-approved drivers.
-          </p>
-          <p>
-            Fares are set by the association and paid in cash to the driver or marshal. Seats
-            are held for you until the arrive-by time on your ticket.
-          </p>
-          <p>
-            You can cancel a booking in the app. Long-distance seats that are not claimed by
-            the arrive-by time are released to other passengers.
-          </p>
-        </div>
-      </Sheet>
-
-      <Sheet
-        open={sheet === 'privacy'}
-        onClose={() => setSheet(null)}
-        title="Privacy Policy"
-        footer={
-          <Button block variant="outline" onClick={() => setSheet(null)}>
-            Close
-          </Button>
-        }
-      >
-        <div className="text-muted space-y-3 pb-1 text-[13px] leading-relaxed">
-          <p>TaxiBy only uses your phone number and location to run your bookings.</p>
-          <p>
-            Your number stays private. Drivers and marshals never see it: calls go through a
-            masked number and messages stay in the app.
-          </p>
-          <p>
-            We keep your bookings and trip locations only as long as we need them. You can
-            download or delete your data from Profile → Privacy and my data.
-          </p>
-        </div>
-      </Sheet>
     </>
   )
 }
