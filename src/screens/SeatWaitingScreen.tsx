@@ -41,7 +41,7 @@ export function SeatWaitingScreen({ tripId }: { tripId: string }) {
         <div className="pulse-disc">
           <Bus size={30} aria-hidden="true" />
         </div>
-        <h1 className="font-display text-[34px] leading-tight font-black">
+        <h1 className="font-display text-[30px] leading-tight font-bold">
           Waiting for the marshal
         </h1>
         <p className="text-muted mt-2 text-sm">
@@ -51,7 +51,7 @@ export function SeatWaitingScreen({ tripId }: { tripId: string }) {
         {trip ? (
           <div className="card mt-6 p-4 text-left">
             <div className="flex items-start justify-between gap-3">
-              <h2 className="font-display text-[21px] leading-tight font-extrabold">
+              <h2 className="font-display text-[19px] leading-tight font-semibold">
                 {trip.title}
               </h2>
               <Tag tone="gold">Confirming</Tag>
@@ -59,7 +59,7 @@ export function SeatWaitingScreen({ tripId }: { tripId: string }) {
             <p className="text-muted mt-1.5 text-[13px]">{trip.sub}</p>
             <div className="summary-row mt-1">
               <p className="text-muted text-sm font-semibold">Total · cash</p>
-              <p className="font-display text-[20px] leading-none font-black">
+              <p className="font-display text-[20px] leading-none font-bold">
                 {formatRand(trip.fareCents)}
               </p>
             </div>

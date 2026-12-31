@@ -44,8 +44,13 @@ export function DestinationSearchScreen() {
   return (
     <div className="screen">
       <div className="screen__scroll">
-        <header className="flex items-center gap-3 px-5 pt-5">
-          <button type="button" className="icon-btn" aria-label="Back" onClick={back}>
+        <header className="flex items-center gap-2 px-4 pt-4">
+          <button
+            type="button"
+            className="icon-btn icon-btn--plain"
+            aria-label="Back"
+            onClick={back}
+          >
             <ChevronLeft size={22} aria-hidden="true" />
           </button>
           <div className="field flex flex-1 items-center gap-2">
@@ -54,7 +59,7 @@ export function DestinationSearchScreen() {
               autoFocus
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              className="h-full min-w-0 flex-1 border-0 bg-transparent font-bold outline-none"
+              className="h-full min-w-0 flex-1 border-0 bg-transparent font-medium outline-none"
               placeholder="Where to?"
               aria-label="Search destinations"
             />

@@ -64,22 +64,22 @@ export function FindingRideScreen() {
 
       <div className="map-screen__sheet">
         <div className="sheet-grip" aria-hidden="true" />
-        <h1 className="font-display text-[32px] leading-tight font-black">
+        <h1 className="font-display text-[28px] leading-tight font-bold">
           Finding your driver
         </h1>
-        <p className="text-muted mt-1 mb-4 text-sm">
+        <p className="text-muted mt-1 mb-4 text-[14px]">
           Asking the nearest drivers, one at a time
         </p>
 
         {ride ? (
           <div className="card-flat flex items-center justify-between gap-3 px-4 py-3.5">
             <div className="min-w-0">
-              <p className="text-[15px] font-extrabold">
+              <p className="text-[15px] font-semibold">
                 {ride.pickupName} → {ride.dropoffName}
               </p>
               <p className="text-muted mt-0.5 text-xs font-medium">Fixed fare · Cash</p>
             </div>
-            <p className="font-display text-[22px] leading-none font-black">
+            <p className="font-display text-[22px] leading-none font-bold">
               {formatRand(ride.fareCents)}
             </p>
           </div>

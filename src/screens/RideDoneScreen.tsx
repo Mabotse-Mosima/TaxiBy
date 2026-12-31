@@ -34,10 +34,10 @@ export function RideDoneScreen() {
               <div className="success-disc success-disc--gold">
                 <Check size={28} strokeWidth={3} aria-hidden="true" />
               </div>
-              <h1 className="font-display text-[38px] leading-tight font-black">
+              <h1 className="font-display text-[32px] leading-tight font-bold">
                 You’ve arrived
               </h1>
-              <p className="text-muted mt-1.5 text-sm font-medium">
+              <p className="text-muted mt-1.5 text-[14px] font-medium">
                 Thanks for riding with TownRide
               </p>
             </div>
@@ -46,7 +46,7 @@ export function RideDoneScreen() {
           <div className="relative z-10 -mt-8 px-5 pb-6">
             <div className="card p-4">
               <p className="text-muted text-[13px]">Trip</p>
-              <p className="font-display mt-0.5 text-[17px] font-extrabold">
+              <p className="font-display mt-0.5 text-[16px] font-semibold">
                 {ride ? `${ride.pickupName} → ${ride.dropoffName}` : 'Town ride'}
               </p>
               <div className="border-line mt-2 border-t pt-1">
@@ -57,7 +57,7 @@ export function RideDoneScreen() {
                     </p>
                     <p className="text-muted text-xs">Fixed fare set by your association</p>
                   </div>
-                  <p className="font-display text-[34px] leading-none font-black">
+                  <p className="font-display text-[32px] leading-none font-bold">
                     {formatRand(ride?.fareCents ?? TOWN_RIDE_FARE_CENTS)}
                   </p>
                 </div>

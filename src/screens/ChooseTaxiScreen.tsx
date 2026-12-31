@@ -145,7 +145,7 @@ export function ChooseTaxiScreen({
                     <Bus size={22} aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="font-display tabular block text-[19px] leading-none font-extrabold">
+                    <span className="font-display tabular block text-[19px] leading-none font-bold">
                       {timeLabel(option)}
                     </span>
                     <span className="text-muted mt-1.5 block text-[13px] font-medium">
@@ -153,7 +153,7 @@ export function ChooseTaxiScreen({
                     </span>
                   </span>
                   <span className="text-right">
-                    <span className="font-display block text-[17px] font-extrabold">
+                    <span className="font-display block text-[17px] font-semibold">
                       {formatRand(option.fareCents)}
                     </span>
                     <Tag tone={option.estimated ? 'gold' : 'green'} className="mt-1">

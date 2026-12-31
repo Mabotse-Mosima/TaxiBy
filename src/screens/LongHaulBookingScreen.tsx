@@ -97,7 +97,7 @@ export function LongHaulBookingScreen({ departureId }: { departureId: string }) 
               <p className="text-[15px] font-bold">Departs</p>
               <p className="text-muted text-xs">{DAY_LABEL[departure.day]}</p>
             </div>
-            <p className="font-display tabular text-[19px] font-extrabold">{departLabel}</p>
+            <p className="font-display tabular text-[18px] font-bold">{departLabel}</p>
           </div>
 
           <div className="summary-row">
@@ -105,9 +105,7 @@ export function LongHaulBookingScreen({ departureId }: { departureId: string }) 
               <p className="text-[15px] font-bold">Be at the rank by</p>
               <p className="text-muted text-xs">Unclaimed seats are released after this</p>
             </div>
-            <p className="font-display text-gold-deep tabular text-[19px] font-extrabold">
-              {arriveBy}
-            </p>
+            <p className="font-display tabular text-[18px] font-bold">{arriveBy}</p>
           </div>
 
           <div className="summary-row">
@@ -143,7 +141,7 @@ export function LongHaulBookingScreen({ departureId }: { departureId: string }) 
               </div>
               <div className="summary-row">
                 <p className="text-[15px] font-bold">Total</p>
-                <p className="font-display tabular text-[22px] leading-none font-black">
+                <p className="font-display tabular text-[22px] leading-none font-bold">
                   {formatRand(total)}
                 </p>
               </div>

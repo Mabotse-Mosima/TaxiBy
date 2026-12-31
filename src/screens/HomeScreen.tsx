@@ -101,7 +101,9 @@ export function HomeScreen() {
           onClick={() => navigate({ name: 'search' })}
         >
           <Search size={20} aria-hidden="true" />
-          <span className="font-display flex-1 text-[18px] font-bold">Where to?</span>
+          <span className="flex-1 text-left text-[18px] font-semibold tracking-[-0.02em]">
+            Where to?
+          </span>
           <span className="search-pill__chip">Now</span>
         </button>
 
@@ -160,8 +162,10 @@ export function HomeScreen() {
             <Moon size={20} aria-hidden="true" />
           </span>
           <span className="flex-1">
-            <span className="font-display block text-[15px] font-bold">Night out</span>
-            <span className="mt-0.5 block text-xs text-white/70">
+            <span className="block text-[15px] font-semibold tracking-[-0.01em]">
+              Night out
+            </span>
+            <span className="mt-0.5 block text-xs leading-snug text-white/65">
               Sat 20:00 · {party.venue} · {party.seatsBooked} of {party.seatsNeeded} seats
               booked
             </span>
@@ -169,7 +173,7 @@ export function HomeScreen() {
           <ChevronRight size={18} className="shrink-0 text-white/60" aria-hidden="true" />
         </button>
 
-        <h2 className="label mt-6 mb-1">Near you</h2>
+        <h2 className="mt-7 mb-1 text-[16px] font-semibold tracking-[-0.015em]">Near you</h2>
         <div>
           <ListRow
             icon={<Bus size={20} aria-hidden="true" />}

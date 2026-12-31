@@ -31,10 +31,10 @@ export function PartyScreen() {
           <ScreenHeader title="Night out" onBack={back} />
           <div className="px-5">
             <Tag tone="gold">Saturday night</Tag>
-            <h1 className="font-display mt-2.5 text-[36px] leading-none font-black">
+            <h1 className="font-display mt-2.5 text-[32px] leading-[1.1] font-bold">
               {party.venue}
             </h1>
-            <p className="text-ink/80 mt-2 text-sm font-semibold">{party.subtitle}</p>
+            <p className="mt-2 text-[14px] font-medium text-white/70">{party.subtitle}</p>
           </div>
         </div>
 
@@ -60,7 +60,7 @@ export function PartyScreen() {
 
           <div className="card mt-3 px-4 py-3.5">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-[15px] font-extrabold">
+              <p className="text-[15px] font-semibold">
                 {party.seatsBooked} of {party.seatsNeeded} seats booked
               </p>
               <p className="text-muted text-xs font-semibold">

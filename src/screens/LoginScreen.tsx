@@ -41,18 +41,17 @@ export function LoginScreen() {
           </>
         }
       >
-        <div className="px-6 pt-12 pb-6">
-          <p className="font-display text-[58px] leading-[0.88] font-black">
+        <div className="px-6 pt-10 pb-6">
+          <p className="brand-word">
             TaxiBy
+            <span className="brand-dot" aria-hidden="true" />
           </p>
-          <p className="text-muted mt-2 text-[15px] font-semibold">
-            Connecting you to taxis nearby
-          </p>
+          <p className="text-muted mt-3 text-[14px]">Connecting you to taxis nearby</p>
 
-          <h1 className="font-display mt-12 text-[36px] leading-tight font-extrabold">
+          <h1 className="font-display mt-14 text-[30px] leading-[1.15] font-bold">
             What’s your number?
           </h1>
-          <p className="text-muted mt-2 text-sm">
+          <p className="text-muted mt-2 text-[14px] leading-relaxed">
             We’ll text you a 6-digit code to sign in.
           </p>
 

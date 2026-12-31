@@ -170,11 +170,11 @@ export function MapView({
     routeRef.current = null
     if (route && route.length > 1) {
       routeRef.current = L.polyline(route, {
-        color: '#101a15',
+        color: '#000000',
         weight: 4,
-        opacity: 0.85,
-        dashArray: '1 9',
+        opacity: 0.9,
         lineCap: 'round',
+        lineJoin: 'round',
       }).addTo(map)
     }
   }, [route])

@@ -64,7 +64,7 @@ export function FlexScreen() {
           <>
             <div className="mb-3 flex items-center justify-between">
               <p className="text-muted text-sm font-semibold">Fixed price</p>
-              <p className="font-display text-[27px] leading-none font-black">
+              <p className="font-display text-[26px] leading-none font-bold">
                 {formatRand(price)}
               </p>
             </div>

@@ -102,10 +102,10 @@ export function OtpScreen({ phone }: { phone: string }) {
     >
       <ScreenHeader title="Confirm number" onBack={back} />
       <div className="px-6 pt-6 pb-6">
-        <h1 className="font-display text-[36px] leading-tight font-extrabold">
+        <h1 className="font-display text-[30px] leading-tight font-bold">
           Enter the code
         </h1>
-        <p className="text-muted mt-2 text-sm leading-relaxed">
+        <p className="text-muted mt-2 text-[14px] leading-relaxed">
           We sent a 6-digit code to {phone}.
         </p>
 

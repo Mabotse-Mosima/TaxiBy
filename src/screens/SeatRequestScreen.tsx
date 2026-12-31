@@ -85,7 +85,7 @@ export function SeatRequestScreen({ departureId }: { departureId: string }) {
                 {formatRand(departure.fareCents)} each · cash
               </p>
             </div>
-            <p className="font-display tabular text-[24px] leading-none font-black">
+            <p className="font-display tabular text-[24px] leading-none font-bold">
               {formatRand(total)}
             </p>
           </div>

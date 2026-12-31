@@ -13,13 +13,15 @@ export function SplashScreen() {
     <main className="splash">
       <h1 className="splash__brand">TaxiBy</h1>
       <div className="splash__stage">
-        <img
-          className="splash__taxi"
-          src="/images/taxi-hero.png"
-          alt="A white minibus taxi carrying the South African flag"
-          width={748}
-          height={600}
-        />
+        <div className="splash__art">
+          <img
+            className="splash__taxi"
+            src="/images/taxi-hero.png"
+            alt="A white minibus taxi carrying the South African flag"
+            width={748}
+            height={600}
+          />
+        </div>
       </div>
       <div className="splash__footer">
         <p className="splash__tagline" role="status">

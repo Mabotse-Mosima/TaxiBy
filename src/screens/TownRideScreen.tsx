@@ -53,7 +53,14 @@ export function TownRideScreen() {
   }
 
   return (
-    <TabScreen active="ride">
+    <TabScreen
+      active="ride"
+      footer={
+        <Button block onClick={start}>
+          Request ride
+        </Button>
+      }
+    >
       <div className="home-map home-map--compact">
         <MapView center={center} zoom={14} markers={markers} />
         <div className="home-map__top">
@@ -67,10 +74,8 @@ export function TownRideScreen() {
       <div className="home-sheet">
         <div className="sheet-grip" aria-hidden="true" />
 
-        <h1 className="font-display text-[32px] leading-tight font-black">
-          Request a ride
-        </h1>
-        <p className="text-muted mt-1 text-sm leading-relaxed">
+        <h1 className="font-display text-[28px] leading-tight font-bold">Request a ride</h1>
+        <p className="text-muted mt-1 text-[14px] leading-relaxed">
           Fixed price, set by your taxi association. Rides stay inside Lephalale.
         </p>
 
@@ -97,7 +102,7 @@ export function TownRideScreen() {
               <p className="text-[15px] font-bold">Fixed fare</p>
               <p className="text-muted text-xs">Set by your taxi association</p>
             </div>
-            <p className="font-display text-[34px] leading-none font-black">
+            <p className="font-display text-[32px] leading-none font-bold">
               {formatRand(TOWN_RIDE_FARE_CENTS)}
             </p>
           </div>
@@ -113,10 +118,7 @@ export function TownRideScreen() {
           </div>
         </div>
 
-        <Button block className="mt-3" onClick={start}>
-          Request ride
-        </Button>
-        <p className="text-muted mt-3 text-center text-xs leading-relaxed">
+        <p className="text-muted mt-2 text-center text-xs leading-relaxed">
           Your number stays private. Calls go through a masked number.
         </p>
       </div>

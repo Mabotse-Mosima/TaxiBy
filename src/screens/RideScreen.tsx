@@ -34,14 +34,14 @@ function DriverRow({ ride, compact = false }: { ride: Ride; compact?: boolean })
       <div className="flex min-w-0 items-center gap-3">
         <span
           className={cn(
-            'bg-gold text-ink font-display flex shrink-0 items-center justify-center rounded-full font-black',
+            'bg-ink text-white flex shrink-0 items-center justify-center rounded-full font-semibold tracking-[-0.02em]',
             compact ? 'h-[48px] w-[48px] text-[18px]' : 'h-[52px] w-[52px] text-[20px]',
           )}
         >
           {driver.initial}
         </span>
         <div className="min-w-0">
-          <p className="truncate text-[16px] font-extrabold">
+          <p className="truncate text-[16px] font-semibold">
             {compact ? driver.name : driver.vehicle}
           </p>
           {compact ? (
@@ -181,7 +181,7 @@ export function RideScreen() {
 
           {arriving ? (
             <>
-              <h1 className="font-display text-[32px] leading-tight font-black">
+              <h1 className="font-display text-[28px] leading-tight font-bold">
                 {ride.driver.name} is {ride.etaMin} min away
               </h1>
 
@@ -213,7 +213,7 @@ export function RideScreen() {
 
               <div className="summary-row mt-4">
                 <p className="text-muted text-sm font-semibold">Fixed fare · Cash</p>
-                <p className="font-display text-[27px] leading-none font-black">
+                <p className="font-display text-[26px] leading-none font-bold">
                   {formatRand(ride.fareCents)}
                 </p>
               </div>
@@ -229,7 +229,7 @@ export function RideScreen() {
             </>
           ) : (
             <>
-              <h1 className="font-display text-[32px] leading-tight font-black">
+              <h1 className="font-display text-[28px] leading-tight font-bold">
                 On your way to {ride.dropoffName}
               </h1>
               <p className="text-muted mt-1 text-sm font-medium">

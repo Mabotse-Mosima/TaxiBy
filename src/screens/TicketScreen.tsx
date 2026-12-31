@@ -59,10 +59,8 @@ export function TicketScreen({ tripId }: { tripId: string }) {
               <div className="success-disc">
                 <Check size={28} strokeWidth={3} aria-hidden="true" />
               </div>
-              <h1 className="font-display text-[34px] leading-tight font-black">
-                Seat booked
-              </h1>
-              <p className="text-muted mt-1 text-sm font-medium">
+              <h1 className="font-display text-[32px] leading-tight font-bold">Seat booked</h1>
+              <p className="text-muted mt-1 text-[14px] font-medium">
                 Show this ticket to the marshal
               </p>
             </div>
@@ -71,7 +69,7 @@ export function TicketScreen({ tripId }: { tripId: string }) {
           <div className="relative z-10 -mt-9 px-5 pb-6">
             <div className="ticket-card">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="font-display text-[23px] leading-tight font-extrabold">
+                <h2 className="font-display text-[20px] leading-tight font-semibold">
                   {ticket.route}
                 </h2>
                 <Tag tone="green">{ticket.badge}</Tag>
@@ -80,7 +78,7 @@ export function TicketScreen({ tripId }: { tripId: string }) {
               <div className="mt-4 flex items-start justify-between gap-4">
                 <div>
                   <p className="text-muted text-[13px]">Departs</p>
-                  <p className="font-display tabular mt-0.5 text-[18px] font-extrabold">
+                  <p className="font-display tabular mt-0.5 text-[17px] font-semibold">
                     {ticket.departLabel}
                   </p>
                 </div>
@@ -88,7 +86,7 @@ export function TicketScreen({ tripId }: { tripId: string }) {
                   <p className="text-muted text-[13px]">
                     {seatCount === 1 ? 'Seat' : 'Seats'}
                   </p>
-                  <p className="font-display tabular mt-0.5 text-[18px] font-extrabold">
+                  <p className="font-display tabular mt-0.5 text-[17px] font-semibold">
                     {ticket.seats.join(', ')}
                   </p>
                 </div>
@@ -103,13 +101,13 @@ export function TicketScreen({ tripId }: { tripId: string }) {
                 <div className="qr-card">
                   <QRCodeSVG
                     value={`taxiby:booking:${trip.id}:${ticket.code}`}
-                    size={124}
+                    size={112}
                     bgColor="#ffffff"
-                    fgColor="#101a15"
+                    fgColor="#000000"
                     level="M"
                   />
                 </div>
-                <p className="font-display tabular mt-2.5 pl-[0.3em] text-[20px] font-black tracking-[0.3em]">
+                <p className="font-display tabular mt-3 pl-[0.3em] text-[18px] font-bold tracking-[0.3em]">
                   {ticket.code}
                 </p>
                 <p className="text-muted mt-0.5 text-xs">

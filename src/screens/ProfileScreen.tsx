@@ -55,9 +55,7 @@ export function ProfileScreen() {
           <div className="flex items-center gap-4">
             <span className="avatar h-16 w-16 text-[26px]">{name.charAt(0)}</span>
             <div>
-              <h1 className="font-display text-[32px] leading-none font-black">
-                {name}
-              </h1>
+              <h1 className="font-display text-[30px] leading-none font-bold">{name}</h1>
               <p className="text-muted mt-1.5 text-sm font-medium">{phone}</p>
             </div>
           </div>
@@ -97,7 +95,7 @@ export function ProfileScreen() {
 
         <div className="px-5 pt-4 pb-8">
           <div className="card p-4">
-            <h2 className="font-display text-[20px] font-extrabold">
+            <h2 className="font-display text-[19px] font-semibold">
               Drive with TownRide
             </h2>
             <p className="text-muted mt-1 text-sm leading-relaxed">

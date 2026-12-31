@@ -20,17 +20,20 @@ export function Screen({
   )
 }
 
-/** A tab root: scrollable content plus the bottom navigation bar. */
+/** A tab root: scrollable content, an optional pinned footer, then the bottom navigation. */
 export function TabScreen({
   active,
   children,
+  footer,
 }: {
   active: TabKey
   children: ReactNode
+  footer?: ReactNode
 }) {
   return (
     <div className="screen">
       <div className="screen__scroll">{children}</div>
+      {footer ? <div className="tab-footer">{footer}</div> : null}
       <BottomNav active={active} />
     </div>
   )
