@@ -11,12 +11,8 @@ export function SplashScreen() {
 
   return (
     <main className="splash">
-      <div className="splash__top">
-        <span className="splash__eyebrow">Lephalale Taxi Association</span>
-        <span className="splash__brand">TaxiBy</span>
-        <span className="splash__tagline">Connecting you to taxis nearby</span>
-      </div>
-      <div className="splash__panel">
+      <h1 className="splash__brand">TaxiBy</h1>
+      <div className="splash__stage">
         <img
           className="splash__taxi"
           src="/images/taxi-hero.png"
@@ -24,12 +20,18 @@ export function SplashScreen() {
           width={748}
           height={600}
         />
+      </div>
+      <div className="splash__footer">
+        <p className="splash__tagline" role="status">
+          Connecting you to taxis nearby
+        </p>
         <div className="splash__dots" aria-hidden="true">
           <i />
           <i />
           <i />
+          <i />
+          <i />
         </div>
-        <p className="splash__note">Taxis leave on time. You leave with them.</p>
       </div>
     </main>
   )
