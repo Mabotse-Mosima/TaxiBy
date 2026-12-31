@@ -41,7 +41,7 @@ export function SeatWaitingScreen({ tripId }: { tripId: string }) {
         <div className="pulse-disc">
           <Bus size={30} aria-hidden="true" />
         </div>
-        <h1 className="font-display text-[28px] leading-tight font-black tracking-[-0.03em]">
+        <h1 className="font-display text-[34px] leading-tight font-black">
           Waiting for the marshal
         </h1>
         <p className="text-muted mt-2 text-sm">
@@ -51,7 +51,7 @@ export function SeatWaitingScreen({ tripId }: { tripId: string }) {
         {trip ? (
           <div className="card mt-6 p-4 text-left">
             <div className="flex items-start justify-between gap-3">
-              <h2 className="font-display text-[19px] leading-tight font-extrabold">
+              <h2 className="font-display text-[21px] leading-tight font-extrabold">
                 {trip.title}
               </h2>
               <Tag tone="gold">Confirming</Tag>

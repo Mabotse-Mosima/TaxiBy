@@ -42,14 +42,14 @@ export function LoginScreen() {
         }
       >
         <div className="px-6 pt-12 pb-6">
-          <p className="font-display text-[46px] leading-[0.88] font-black tracking-[-0.055em]">
+          <p className="font-display text-[58px] leading-[0.88] font-black">
             TaxiBy
           </p>
           <p className="text-muted mt-2 text-[15px] font-semibold">
             Connecting you to taxis nearby
           </p>
 
-          <h1 className="font-display mt-12 text-[30px] leading-tight font-extrabold tracking-[-0.03em]">
+          <h1 className="font-display mt-12 text-[36px] leading-tight font-extrabold">
             What’s your number?
           </h1>
           <p className="text-muted mt-2 text-sm">

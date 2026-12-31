@@ -31,7 +31,7 @@ export function PartyScreen() {
           <ScreenHeader title="Night out" onBack={back} />
           <div className="px-5">
             <Tag tone="gold">Saturday night</Tag>
-            <h1 className="font-display mt-2.5 text-[30px] leading-none font-black tracking-[-0.03em]">
+            <h1 className="font-display mt-2.5 text-[36px] leading-none font-black">
               {party.venue}
             </h1>
             <p className="text-ink/80 mt-2 text-sm font-semibold">{party.subtitle}</p>

@@ -181,7 +181,7 @@ export function RideScreen() {
 
           {arriving ? (
             <>
-              <h1 className="font-display text-[26px] leading-tight font-black tracking-[-0.03em]">
+              <h1 className="font-display text-[32px] leading-tight font-black">
                 {ride.driver.name} is {ride.etaMin} min away
               </h1>
 
@@ -213,7 +213,7 @@ export function RideScreen() {
 
               <div className="summary-row mt-4">
                 <p className="text-muted text-sm font-semibold">Fixed fare · Cash</p>
-                <p className="font-display text-[24px] leading-none font-black">
+                <p className="font-display text-[27px] leading-none font-black">
                   {formatRand(ride.fareCents)}
                 </p>
               </div>
@@ -229,7 +229,7 @@ export function RideScreen() {
             </>
           ) : (
             <>
-              <h1 className="font-display text-[26px] leading-tight font-black tracking-[-0.03em]">
+              <h1 className="font-display text-[32px] leading-tight font-black">
                 On your way to {ride.dropoffName}
               </h1>
               <p className="text-muted mt-1 text-sm font-medium">

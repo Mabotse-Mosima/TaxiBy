@@ -67,7 +67,7 @@ export function TownRideScreen() {
       <div className="home-sheet">
         <div className="sheet-grip" aria-hidden="true" />
 
-        <h1 className="font-display text-[26px] leading-tight font-black tracking-[-0.03em]">
+        <h1 className="font-display text-[32px] leading-tight font-black">
           Request a ride
         </h1>
         <p className="text-muted mt-1 text-sm leading-relaxed">
@@ -97,7 +97,7 @@ export function TownRideScreen() {
               <p className="text-[15px] font-bold">Fixed fare</p>
               <p className="text-muted text-xs">Set by your taxi association</p>
             </div>
-            <p className="font-display text-[28px] leading-none font-black tracking-[-0.03em]">
+            <p className="font-display text-[34px] leading-none font-black">
               {formatRand(TOWN_RIDE_FARE_CENTS)}
             </p>
           </div>

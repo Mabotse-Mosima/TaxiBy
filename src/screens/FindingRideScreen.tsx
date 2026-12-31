@@ -64,7 +64,7 @@ export function FindingRideScreen() {
 
       <div className="map-screen__sheet">
         <div className="sheet-grip" aria-hidden="true" />
-        <h1 className="font-display text-[26px] leading-tight font-black tracking-[-0.03em]">
+        <h1 className="font-display text-[32px] leading-tight font-black">
           Finding your driver
         </h1>
         <p className="text-muted mt-1 mb-4 text-sm">

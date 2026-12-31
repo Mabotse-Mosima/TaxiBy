@@ -34,7 +34,7 @@ export function RideDoneScreen() {
               <div className="success-disc success-disc--gold">
                 <Check size={28} strokeWidth={3} aria-hidden="true" />
               </div>
-              <h1 className="font-display text-[32px] leading-tight font-black tracking-[-0.035em]">
+              <h1 className="font-display text-[38px] leading-tight font-black">
                 You’ve arrived
               </h1>
               <p className="text-muted mt-1.5 text-sm font-medium">
@@ -57,7 +57,7 @@ export function RideDoneScreen() {
                     </p>
                     <p className="text-muted text-xs">Fixed fare set by your association</p>
                   </div>
-                  <p className="font-display text-[28px] leading-none font-black tracking-[-0.03em]">
+                  <p className="font-display text-[34px] leading-none font-black">
                     {formatRand(ride?.fareCents ?? TOWN_RIDE_FARE_CENTS)}
                   </p>
                 </div>

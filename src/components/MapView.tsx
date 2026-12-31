@@ -3,7 +3,8 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { cn } from '@/lib/utils'
 
-export type MapMarkerKind = 'rank' | 'rank-muted' | 'driver' | 'pickup' | 'dropoff'
+export type MapMarkerKind =
+  'rank' | 'rank-muted' | 'driver' | 'pickup' | 'dropoff'
 
 export type MapMarker = {
   id: string
@@ -61,13 +62,19 @@ function markerHtml(marker: MapMarker): string {
  * A light, non-interactive Leaflet map. The surrounding screen owns the
  * interaction (buttons, sheets); the map is context, so it is aria-hidden.
  */
-export function MapView({ center, zoom, markers, route, className }: MapViewProps) {
+export function MapView({
+  center,
+  zoom,
+  markers,
+  route,
+  className,
+}: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<L.Map | null>(null)
   const markerLayerRef = useRef<L.LayerGroup | null>(null)
-  const markersRef = useRef<globalThis.Map<string, { marker: L.Marker; signature: string }>>(
-    new globalThis.Map(),
-  )
+  const markersRef = useRef<
+    globalThis.Map<string, { marker: L.Marker; signature: string }>
+  >(new globalThis.Map())
   const routeRef = useRef<L.Polyline | null>(null)
 
   useEffect(() => {
@@ -163,7 +170,7 @@ export function MapView({ center, zoom, markers, route, className }: MapViewProp
     routeRef.current = null
     if (route && route.length > 1) {
       routeRef.current = L.polyline(route, {
-        color: '#102b29',
+        color: '#101a15',
         weight: 4,
         opacity: 0.85,
         dashArray: '1 9',
@@ -174,7 +181,11 @@ export function MapView({ center, zoom, markers, route, className }: MapViewProp
 
   return (
     <div className="map-wrap">
-      <div ref={containerRef} className={cn('map', className)} aria-hidden="true" />
+      <div
+        ref={containerRef}
+        className={cn('map', className)}
+        aria-hidden="true"
+      />
       <span className="map-credit">© OpenStreetMap contributors</span>
     </div>
   )

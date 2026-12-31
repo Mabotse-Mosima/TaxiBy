@@ -32,7 +32,7 @@ export function DepartureRow({
         </Tag>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="font-display block text-[18px] leading-tight font-bold">
+        <span className="font-display block text-[20px] leading-tight font-bold">
           {departure.destinationName}
         </span>
         <span className="text-muted mt-0.5 block text-[13px] font-medium">

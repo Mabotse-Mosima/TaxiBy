@@ -68,7 +68,7 @@ export function RankScreen({ rankId }: { rankId: string }) {
         <div className="rank-hero">
           <ScreenHeader onBack={back} backLabel="Back to home" />
           <div className="px-5 pb-2">
-            <h1 className="font-display text-[34px] leading-[0.98] font-black tracking-[-0.035em]">
+            <h1 className="font-display text-[42px] leading-[0.98] font-black">
               {rank.name}
             </h1>
             <p className="text-ink/80 mt-2.5 flex items-center gap-2 text-sm font-semibold">
@@ -84,11 +84,11 @@ export function RankScreen({ rankId }: { rankId: string }) {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="label">Next to leave</p>
-                  <p className="font-display mt-0.5 text-[20px] font-extrabold tracking-[-0.02em]">
+                  <p className="font-display mt-0.5 text-[20px] font-extrabold">
                     {nextSeat.destinationName}
                   </p>
                 </div>
-                <p className="font-display text-gold-deep tabular text-[30px] leading-none font-black tracking-[-0.03em]">
+                <p className="font-display text-gold-deep tabular text-[30px] leading-none font-black">
                   {nextSeat.leaveInMin ?? 12} min
                 </p>
               </div>

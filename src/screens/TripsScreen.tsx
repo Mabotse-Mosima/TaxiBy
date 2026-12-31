@@ -58,7 +58,7 @@ export function TripsScreen() {
     <>
       <TabScreen active="trips">
         <div className="px-5 pt-7">
-          <h1 className="font-display text-[32px] leading-none font-black tracking-[-0.035em]">
+          <h1 className="font-display text-[38px] leading-none font-black">
             My trips
           </h1>
           <div className="mt-4">
@@ -88,7 +88,7 @@ export function TripsScreen() {
                   return (
                     <div key={trip.id} className="card p-4">
                       <div className="flex items-start justify-between gap-2">
-                        <h2 className="font-display text-[19px] leading-tight font-extrabold tracking-[-0.02em]">
+                        <h2 className="font-display text-[21px] leading-tight font-extrabold">
                           {trip.title}
                         </h2>
                         <Tag tone={badge.tone}>{badge.label}</Tag>
@@ -133,7 +133,7 @@ export function TripsScreen() {
               </div>
             ) : (
               <div className="card-flat px-5 py-8 text-center">
-                <p className="font-display text-[18px] font-extrabold">No upcoming trips</p>
+                <p className="font-display text-[20px] font-extrabold">No upcoming trips</p>
                 <p className="text-muted mt-1 text-sm leading-relaxed">
                   Book a seat at the rank or request a ride around town.
                 </p>
